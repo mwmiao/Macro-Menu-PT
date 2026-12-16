@@ -129,8 +129,35 @@ function breakfastNotice() {
   return `<p class="notice ${on ? 'on' : ''}" role="status">${ICON.clock}<span>${esc(t('breakfastNote', { start: BREAKFAST.start, end: BREAKFAST.end }))} <b>${esc(on ? t('breakfastNow') : t('breakfastLater'))}</b></span></p>`;
 }
 
+// The list is built a page at a time: 600 cards at once made every re-render slow on phones.
+const PAGE = 48;
+let limit = PAGE, listSig = '', list = [];
+const tile = (it) => (state.view === 'grid' ? card(it, { showChain: isAll() }) : row(it, { showChain: isAll() }));
+const nearEnd = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) showMore(); }, { rootMargin: '900px' });
+
+function showMore() {
+  const more = $('.show-more');
+  if (!more) return;
+  $('.grid, .rows').insertAdjacentHTML('beforeend', list.slice(limit, limit + PAGE).map(tile).join(''));
+  limit += PAGE;
+  nearEnd.disconnect();
+  if (limit >= list.length) more.remove();
+  else nearEnd.observe(more); // observing again re-checks a button that is still in range
+}
+
+// On narrow screens the sort chips scroll sideways; keep the chosen one in view.
+function revealSort() {
+  const bar = $('.sorts'), on = bar?.querySelector('.chip.on');
+  if (!on) return;
+  const b = bar.getBoundingClientRect(), o = on.getBoundingClientRect();
+  if (o.right > b.right - 12 || o.left < b.left) bar.scrollLeft += o.left - b.left - (b.width - o.width) / 2;
+}
+
 function renderMain() {
-  const list = visibleItems();
+  list = visibleItems();
+  const sig = [state.chain, state.cat, state.q, [...state.tiers], state.sort, state.view].join('|');
+  if (sig !== listSig) { listSig = sig; limit = PAGE; }
+  const sortScroll = $('.sorts')?.scrollLeft || 0;
   const qFocused = document.activeElement?.id === 'q';
   const c = isAll() ? null : CHAIN[state.chain];
   $('#main').innerHTML = `
@@ -158,7 +185,7 @@ function renderMain() {
         <button type="button" class="info" data-open="tiers" aria-label="${esc(t('tiers'))}">i</button>
       </div>
       <div class="count-row">
-        <span class="count">${t('matches', { n: list.length })}</span>
+        <span class="count${state.q.trim() || state.tiers.size ? ' filtered' : ''}">${t('matches', { n: list.length })}</span>
         <div class="view-toggle" role="group">
           <button type="button" data-view="grid" class="${state.view === 'grid' ? 'on' : ''}" aria-label="${esc(t('gridView'))}" aria-pressed="${state.view === 'grid'}">${ICON.grid}</button>
           <button type="button" data-view="list" class="${state.view === 'list' ? 'on' : ''}" aria-label="${esc(t('listView'))}" aria-pressed="${state.view === 'list'}">${ICON.list}</button>
@@ -166,7 +193,8 @@ function renderMain() {
       </div>
     </div>
     ${list.length
-      ? `<div class="${state.view === 'grid' ? 'grid' : 'rows'}">${list.map((it) => (state.view === 'grid' ? card(it, { showChain: isAll() }) : row(it, { showChain: isAll() }))).join('')}</div>`
+      ? `<div class="${state.view === 'grid' ? 'grid' : 'rows'}">${list.slice(0, limit).map(tile).join('')}</div>
+        ${list.length > limit ? `<button type="button" class="btn wide show-more" data-show-more>${esc(t('showMore'))}</button>` : ''}`
       : `<div class="empty"><p>${esc(t('noMatches'))}</p><button type="button" class="btn" data-clear-filters>${esc(t('clearFilters'))}</button></div>`}
     <div class="legend">
       <span><i class="dot mp"></i>${esc(t('protein'))}</span><span><i class="dot mf"></i>${esc(t('fat'))}</span><span><i class="dot mc"></i>${esc(t('carbs'))}</span>
@@ -175,6 +203,11 @@ function renderMain() {
         ? `${esc(t('figuresFrom', { src: c.sourceName[state.lang], date: fmtDate(c.checked) }))} <a href="${c.sourceUrl}" target="_blank" rel="noopener">${esc(t('viewSource'))}</a>`
         : `${esc(t('figuresAll'))} <button type="button" class="link" data-open="about">${esc(t('tool_about'))}</button>`}</p>
     </div>`;
+  nearEnd.disconnect();
+  const more = $('.show-more');
+  if (more) nearEnd.observe(more);
+  $('.sorts').scrollLeft = sortScroll;
+  revealSort();
   if (qFocused) {
     const q = $('#q');
     if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
@@ -345,6 +378,7 @@ document.addEventListener('click', (e) => {
     Promise.resolve(ACTIONS[d.act](d.arg, ctx, el)).then(refresh);
     return;
   }
+  if ('showMore' in d) { showMore(); return; }
   if (d.lang) { setLang(d.lang); userData.setPref('lang', d.lang); render(); return; }
   if (d.chain) { selectChain(d.chain); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if (d.cat) { state.cat = d.cat; render(); return; }
