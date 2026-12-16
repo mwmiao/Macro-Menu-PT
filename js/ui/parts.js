@@ -1,5 +1,5 @@
 // Small HTML building blocks shared by every view.
-import IMAGES from '../data/images.js';
+import IMAGES, { BLEED } from '../data/images.js';
 import { tierOf, NON_FOOD } from '../core/nutrition.js';
 import { isAvailable, BREAKFAST } from '../core/availability.js';
 import { state, t, fmt, fmtInt, nameOf, chainOf } from '../state.js';
@@ -59,7 +59,7 @@ export const catEmoji = (cat) => CAT_EMOJI[cat] || '🍽️';
 // Product photo, or a drawn placeholder (category emoji on a soft disc) when the chain publishes none.
 export function visual(it, cls) {
   const src = IMAGES[it.key];
-  if (src) return `<img class="${cls}-img" src="${src}" alt="" loading="lazy" decoding="async">`;
+  if (src) return `<img class="${cls}-img${BLEED.has(src) ? ' bleed' : ''}" src="${src}" alt="" loading="lazy" decoding="async">`;
   return `<span class="${cls} ph" aria-hidden="true" title="${esc(t('noPhoto'))}"><span>${catEmoji(it.cat)}</span></span>`;
 }
 

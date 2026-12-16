@@ -460,3 +460,23 @@ export default {
  "tacobell:tiras-de-frango-crocante": "images/tacobell/78b264b64b7d.webp",
  "tacobell:wrap-slider-com-carne-picada": "images/tacobell/7f1dcdb41ea3.webp"
 };
+// Rectangular photos, shown filling the card instead of floating on it.
+export const BLEED = new Set([
+ "images/pans/37d662bcdc9a.webp",
+ "images/pans/4b4a9cdbda1b.webp",
+ "images/pans/ee7bfe9d0cd6.webp",
+ "images/pans/fffc4b97b515.webp",
+ "images/pizzahut/4e0b26806bc9.webp",
+ "images/pizzahut/695b310ef633.webp",
+ "images/tacobell/2018ca3a8f6e.webp",
+ "images/tacobell/39f46924cec4.webp",
+ "images/tacobell/80bf2a9b2622.webp",
+ "images/tacobell/8e777015fb07.webp",
+ "images/tacobell/983b2c38dbc0.webp",
+ "images/tacobell/9fb8ad689d43.webp",
+ "images/tacobell/a5294fccea4d.webp",
+ "images/tacobell/b6e9e0d9b941.webp",
+ "images/tacobell/e29d8a17918f.webp",
+ "images/tacobell/e42bbe2da905.webp",
+ "images/tacobell/ee260754c61f.webp"
+]);
