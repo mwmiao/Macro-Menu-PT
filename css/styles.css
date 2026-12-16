@@ -55,7 +55,9 @@
   --good-fg: #2d7a3c; --bad-fg: #b8321f; --nav-bg: rgba(255, 250, 240, 0.95); --link: #a3410d;
   color-scheme: light;
 }
-[data-skin='locker'] .hero { background: repeating-linear-gradient(0deg, #2b333c 0 6px, #232a32 6px 12px); border-bottom: 4px solid var(--yellow); }
+/* nata's --ink is cream, which vanished on the white + and language buttons */
+[data-skin='nata'] .add, [data-skin='nata'] .lang button.on { color: var(--text); }
+[data-skin='locker'] .hero { background: #2b333c; border: 2px solid var(--yellow); }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -81,10 +83,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   margin: 12px 0 14px;
   padding: 18px 18px 16px;
   border-radius: 22px;
-  background:
-    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--chain) 55%, #f39c12) 0%, transparent 55%),
-    linear-gradient(135deg, color-mix(in srgb, var(--chain) 85%, #000) 0%, var(--chain) 100%);
-  box-shadow: 0 10px 40px -18px var(--chain);
+  background: color-mix(in srgb, var(--chain) 92%, #000);
   transition: background 0.3s;
 }
 .hero-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -199,13 +198,13 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .row-thumb { position: relative; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 12px; background: color-mix(in srgb, var(--cc) 14%, var(--panel-3)); flex: none; }
 .row-thumb { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .row-thumb .row-emoji-img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; border-radius: 12px; }
+.row-thumb .row-emoji { font-size: 26px; }
 /* Rectangular photos (BLEED) fill their frame instead of floating on it. */
 .card-top .emoji-img.bleed { inset: 0; width: 100%; height: 100%; max-width: none; transform: none; object-fit: cover; border-radius: 0; filter: none; scale: 1.12; }
 .row-thumb .row-emoji-img.bleed { object-fit: cover; scale: 1.12; clip-path: inset(5.35% round 12px); }
 .card-top { overflow: hidden; }
 .card-top > :is(.fav, .kcal, .stamp, .add) { z-index: 1; }
 .show-more { margin-top: 12px; }
-.row-thumb .row-emoji { font-size: 26px; }
 .row-thumb .stamp { position: absolute; right: -6px; bottom: -6px; box-shadow: 0 0 0 2px var(--panel-2); }
 .card .fav { position: absolute; top: 8px; left: 8px; }
 .card .kcal { position: absolute; top: 8px; right: 8px; }
@@ -437,6 +436,22 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   .row .kcal { padding: 4px 7px; }
   .rank li { grid-template-columns: 16px 1fr; gap: 4px; }
   .sheet-body { padding-left: 14px; padding-right: 14px; }
+
+  /* First screen: brand bar, search, filters, then food. */
+  .hero { padding: 10px 12px; border-radius: 16px; margin-bottom: 4px; }
+  .hero-tag, .hero-sub, .sidebar .side-label { display: none; }
+  .sidebar { margin-bottom: 10px; }
+  .side-search { padding: 6px 0; }
+  .cats { margin-top: 8px; }
+  .actions { margin-bottom: 10px; }
+  .action { padding: 7px 10px; border-radius: 14px; }
+  .action-ic { width: 30px; height: 30px; }
+  .toolbar { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-bottom: 10px; align-items: center; }
+  .sorts { grid-column: 1 / -1; }
+  .tiers { margin-right: 0; padding-top: 4px; padding-bottom: 4px; }
+  .tiers .sort-label, .count:not(.filtered) { display: none; }
+  .count-row { gap: 10px; justify-content: flex-end; }
+  .count-row:has(.filtered) { grid-column: 1 / -1; justify-content: space-between; }
 }
 
 /* ---------- larger screens ---------- */
