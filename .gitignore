@@ -1,7 +1,14 @@
 .DS_Store
 Thumbs.db
 node_modules/
-.claude/
+# Claude Code: share settings, hooks and skills; keep local state out
+.claude/worktrees/
+.claude/settings.local.json
+.claude/launch.json
+# planning-with-files scratch
+task_plan.md
+findings.md
+progress.md
 downloads/
 
 graphify-out/
