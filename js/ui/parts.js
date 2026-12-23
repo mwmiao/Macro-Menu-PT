@@ -19,7 +19,13 @@ export const ICON = {
   list: svg('<rect x="4" y="5" width="16" height="5" rx="2"/><rect x="4" y="14" width="16" height="5" rx="2"/>'),
   bag: svg('<path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),
   menu: svg('<path d="M4 11h16a8 8 0 0 0-16 0zM3 14h18M5 17h14l-1 2H6z"/>'),
-  more: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 12l4-4M12 12V7M12 12l-4 3"/>'),
+  more: svg('<circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/>'),
+  check: svg('<path class="tick" d="M5 12.5L9.5 17L19 7"/>'),
+  trophy: svg('<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.5c0 3 1.2 4.8 3.7 5M16 6h3.5c0 3-1.2 4.8-3.7 5M12 14v3M8.5 20h7M10 20c0-2 .5-3 2-3s2 1 2 3"/>'),
+  leaf: svg('<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 14z"/><path d="M5 19c3-5 6-7.500 10-9.500"/>'),
+  calc: svg('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7h7M8.500 11.500h.01M12 11.500h.01M15.500 11.500h.01M8.500 16h.01M12 16h.01M15.500 16h.01"/>'),
+  swap: svg('<path d="M4 8h15M15.500 4.500L19 8l-3.500 3.500M20 16H5M8.500 12.500L5 16l3.500 3.500"/>'),
+  doc: svg('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'),
   target: svg('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/>'),
   scale: svg('<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0L5 7zM19 7l-3 6a3 3 0 0 0 6 0l-3-6z"/>'),
   chev: svg('<path d="M9 6l6 6-6 6"/>'),
@@ -48,19 +54,39 @@ export const ICON = {
   layers: svg('<path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/>'),
 };
 
-const CAT_EMOJI = {
-  burgers: '🍔', chicken: '🍗', wraps: '🌯', veggie: '🥦', glutenfree: '🌾', breakfast: '🥐', sides: '🍟', salads: '🥗',
-  soups: '🍲', desserts: '🍦', hotdrinks: '☕', colddrinks: '🥤', sauces: '🫙', kids: '🧒', pizza: '🍕', pasta: '🍝',
-  tacos: '🌮', burritos: '🌯', quesadillas: '🫓', nachos: '🧀', sandwiches: '🥪', bakery: '🥖', toasts: '🍞', extras: '➕',
-  custom: '⭐',
+// One drawn icon per kind of food, for items whose restaurant publishes no photo.
+const FOOD = {
+  burger: '<path d="M4 10.500h16a8 6.500 0 0 0-16 0zM3.500 14c1.700 1.600 2.900-1 4.300 0s2.700 1.300 4.200 0 2.700-1 4.200 0 2.600 1.600 4.300 0M5 17.500h14c0 1.700-1 2.500-2.500 2.500h-9C6 20 5 19.200 5 17.500z"/>',
+  chicken: '<path d="M13.500 4.500c3.500-1.500 7 2 5.500 5.700-1.300 3.300-4.700 5.300-8 4.300-1.500-.5-2.300-1.700-2.300-3.300 0-2.800 2-5.500 4.800-6.700zM9.700 14.200l-3.200 3.200M6.500 17.400a1.700 1.700 0 1 0-2 2 1.700 1.700 0 1 0 2.600-1.400"/>',
+  wrap: '<path d="M8 4.500c2-1.500 6-1.500 8 0l1.500 5-3.500 10.500h-4L6.500 9.500zM6.500 9.500l11 4M8 4.500c1.500 1.500 6 1.500 8 0"/>',
+  leaf: '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 14zM5 19c3-5 6-7.500 10-9.500"/>',
+  wheat: '<path d="M12 21V8M12 8c-2-1.300-2-3.500 0-5 2 1.500 2 3.700 0 5zM12 13c-3 0-4.500-1.500-4.500-4C10.500 9 12 10.500 12 13zM12 13c3 0 4.500-1.500 4.500-4C13.500 9 12 10.500 12 13zM12 18c-3 0-4.500-1.500-4.500-4 3 0 4.500 1.500 4.500 4zM12 18c3 0 4.500-1.500 4.500-4-3 0-4.500 1.500-4.500 4z"/>',
+  fries: '<path d="M6 10h12l-1.500 11h-9zM8 10V4.500h2.500V10M10.500 10V3h3v7M13.500 10V5H16v5"/>',
+  salad: '<path d="M3.500 12h17c0 5-3.500 8-8.500 8s-8.500-3-8.500-8zM6 12c-.5-3 1.500-5 4-4.500C11 5 15 5 15.500 8c2-.3 3.300 1.500 2.500 4"/>',
+  soup: '<path d="M3.500 12h17c0 5-3.500 8-8.500 8s-8.500-3-8.500-8zM9 9c-1.500-1.500 1.500-2.500 0-4.500M14 9c-1.500-1.500 1.500-2.500 0-4.500"/>',
+  dessert: '<path d="M7.500 11h9L12 21.500zM7.500 11a4.500 4.500 0 1 1 9 0"/>',
+  hot: '<path d="M5 9h11v6.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 11h1.500a2.500 2.500 0 0 1 0 5H16M8.500 6V4M12.500 6V4"/>',
+  cold: '<path d="M6.500 8h11l-1.300 13H7.800zM5.500 8h13M12 8l1.500-5H16"/>',
+  sauce: '<path d="M7 10h10v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM8.500 10V7h7v3M10.500 7l1.500-4 1.500 4M7 14h10"/>',
+  pizza: '<path d="M4 6.500c5-3 11-3 16 0L12 21zM5.500 9c4-2 9-2 13 0M10.500 12.500h.01M13.500 11.500h.01M12 16h.01"/>',
+  taco: '<path d="M3 17.500a9 9 0 0 1 18 0zM5 11c.5-2 2-1.500 2.500-3 1.500.8 2.500-1.500 4.500-1.500s3 2.300 4.500 1.500c.5 1.500 2 1 2.500 3M9.500 14h.01M14 13h.01"/>',
+  bread: '<path d="M4.500 15.500C3 12 8 5.500 14 4.500c4.500-.7 6.500 3 4.500 6.500-3 5-11 9-14 4.500zM9 9.500l2 2.500M13 7l2 2.500"/>',
+  kids: '<path d="M5 9h14l-1 12H6zM8.500 9a3.500 4.500 0 0 1 7 0M9.500 14h.01M14.500 14h.01M9.500 17c1.500 1.300 3.500 1.300 5 0"/>',
+  extra: '<path d="M12 5v14M5 12h14"/>',
+  star: '<path d="M12 4l2.500 5 5.500.8-4 3.900.9 5.500-4.900-2.600-4.900 2.600.9-5.500-4-3.900L9.500 9z"/>',
 };
-export const catEmoji = (cat) => CAT_EMOJI[cat] || '🍽️';
+const CAT_FOOD = {
+  burgers: 'burger', chicken: 'chicken', wraps: 'wrap', veggie: 'leaf', glutenfree: 'wheat', breakfast: 'hot', sides: 'fries', salads: 'salad',
+  soups: 'soup', desserts: 'dessert', hotdrinks: 'hot', colddrinks: 'cold', sauces: 'sauce', kids: 'kids', pizza: 'pizza', pasta: 'salad',
+  tacos: 'taco', burritos: 'wrap', quesadillas: 'pizza', nachos: 'pizza', sandwiches: 'bread', bakery: 'bread', toasts: 'bread', extras: 'extra', custom: 'star',
+};
+export const foodIcon = (cat) => svg(FOOD[CAT_FOOD[cat]] || FOOD.burger);
 
-// Product photo, or a drawn placeholder (category emoji on a soft disc) when the chain publishes none.
+// Product photo, or a drawn placeholder (the food icon on a soft disc) when the chain publishes none.
 export function visual(it, cls) {
   const src = IMAGES[it.key];
   if (src) return `<img class="${cls}-img${BLEED.has(src) ? ' bleed' : ''}" src="${src}" alt="" loading="lazy" decoding="async">`;
-  return `<span class="${cls} ph" aria-hidden="true" title="${esc(t('noPhoto'))}"><span>${catEmoji(it.cat)}</span></span>`;
+  return `<span class="${cls} ph" aria-hidden="true" title="${esc(t('noPhoto'))}"><span>${foodIcon(it.cat)}</span></span>`;
 }
 
 export function macroBar(it) {
@@ -98,45 +124,72 @@ function favButton(it) {
   return `<button class="fav ${fav ? 'on' : ''}" data-fav="${it.key}" type="button" aria-label="${esc(fav ? t('unfavourite') : t('favourite'))}" aria-pressed="${fav}">${ICON.heart}</button>`;
 }
 
+const padQty = (key) => userData.pad().find((m) => m.key === key)?.qty || 0;
+
+// What the add button shows: + → a tick once the item is in the meal → how many, from two up.
+const addFace = (n) => (n > 1 ? `<b>${n}</b>` : n ? ICON.check : ICON.plus);
+const addLabel = (n) => (n ? t('addAnother', { n }) : t('addToMeal'));
+export function addButton(key) {
+  const n = padQty(key);
+  return `<button class="add${n ? ' on' : ''}" data-add="${esc(key)}" data-n="${n}" type="button" aria-label="${esc(addLabel(n))}">${addFace(n)}</button>`;
+}
+
+// Updates the add buttons already on screen after the meal changes, without rebuilding the list.
+export function syncAddButtons() {
+  for (const b of document.querySelectorAll('.add[data-n]')) {
+    const n = padQty(b.dataset.add), was = +b.dataset.n;
+    if (n === was) continue;
+    b.dataset.n = n;
+    b.classList.toggle('on', n > 0);
+    b.classList.toggle('morph', n === 1 && was === 0);
+    b.setAttribute('aria-label', addLabel(n));
+    b.innerHTML = addFace(n);
+  }
+}
+
+export const disc = (kcal) => `<span class="disc"><b>${fmtInt(kcal)}</b><small>kcal</small></span>`;
+const macroLine = (it) => `<p class="macro"><strong>${fmt(it.p)} g</strong> ${esc(t('protein').toLowerCase())}</p>`;
+const minorLine = (it) => `<p class="minor">${esc(t('fat'))}&nbsp;${fmt(it.f)}&nbsp;· ${esc(t('carbs'))}&nbsp;${fmt(it.c)}</p>`;
+const itemLabel = (it) => `${esc(nameOf(it))}, ${it.kcal} kcal`;
+const breakfastBadge = (it) => (it.breakfastOnly ? `<span class="badge badge-b">${ICON.clock}${BREAKFAST.start}–${BREAKFAST.end}</span>` : '');
+
 export function card(it, opts = {}) {
-  const c = chainOf(it);
-  const showChain = opts.showChain ? `<span class="card-chain"><i style="background:${c.color}"></i>${esc(c.name)}</span>` : '';
-  return `<article class="card${offClass(it)}" data-key="${it.key}" style="--cc:${c.color}" tabindex="0" role="button" aria-label="${esc(nameOf(it))}, ${it.kcal} kcal">
+  return `<article class="card${offClass(it)}" data-key="${it.key}" tabindex="0" role="button" aria-label="${itemLabel(it)}">
     <div class="card-top">
+      ${visual(it, 'food')}
       ${favButton(it)}
-      <span class="kcal"><b>${fmtInt(it.kcal)}</b> kcal</span>
-      ${visual(it, 'emoji')}
-      ${tierStamp(it, '', true)}
-      <button class="add" data-add="${it.key}" type="button" aria-label="${esc(t('addToMeal'))}">${ICON.plus}</button>
+      ${disc(it.kcal)}
+      ${breakfastBadge(it)}
     </div>
     <div class="card-body">
-      ${showChain}
       <h3>${esc(nameOf(it))}</h3>
-      ${macroBar(it)}
-      <div class="badges">${badges(it)}</div>
-      ${macroChips(it)}
+      ${opts.showChain ? `<p class="chain">${esc(chainOf(it).name)}</p>` : ''}
+      <div class="card-nums">${macroLine(it)}${tierStamp(it, '', true)}</div>
+      ${minorLine(it)}
     </div>
+    ${addButton(it.key)}
   </article>`;
 }
 
 export function row(it, opts = {}) {
-  const c = chainOf(it);
-  return `<article class="row${offClass(it)}" data-key="${it.key}" style="--cc:${c.color}" tabindex="0" role="button" aria-label="${esc(nameOf(it))}, ${it.kcal} kcal">
-    <span class="row-thumb">${visual(it, 'row-emoji')}${tierStamp(it, 'stamp-sm', true)}</span>
+  return `<article class="row${offClass(it)}" data-key="${it.key}" tabindex="0" role="button" aria-label="${itemLabel(it)}">
+    <span class="row-thumb">${visual(it, 'thumb')}</span>
     <div class="row-main">
-      <h3>${esc(nameOf(it))}${opts.showChain ? ` <span class="row-chain">· ${esc(c.name)}</span>` : ''}</h3>
-      ${macroBar(it)}
-      ${macroChips(it)}
+      <h3>${esc(nameOf(it))}</h3>
+      ${opts.showChain ? `<p class="chain">${esc(chainOf(it).name)}</p>` : ''}
+      <div class="card-nums">${macroLine(it)}${tierStamp(it, '', true)}${breakfastBadge(it)}</div>
     </div>
-    <span class="kcal"><b>${fmtInt(it.kcal)}</b> kcal</span>
+    ${disc(it.kcal)}
     ${favButton(it)}
-    <button class="add" data-add="${it.key}" type="button" aria-label="${esc(t('addToMeal'))}">${ICON.plus}</button>
+    ${addButton(it.key)}
   </article>`;
 }
 
-export function sheetHead(title, sub = '', kicker = '') {
-  return `<div class="sheet-head"><div>${kicker ? `<span class="kicker">${esc(kicker)}</span>` : ''}<h2>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</div><button type="button" class="icon-round" data-close aria-label="${esc(t('close'))}">${ICON.close}</button></div>`;
+export function sheetHead(title, sub = '') {
+  return `<div class="sheet-head"><div><h2>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</div><button type="button" class="icon-round" data-close aria-label="${esc(t('close'))}">${ICON.close}</button></div>`;
 }
+
+export const countLabel = (n) => (n === 1 ? t('oneItem') : t('nItems', { n: fmtInt(n) }));
 
 export function stepper(attr, key, qty) {
   return `<span class="qty"><button type="button" ${attr}="${esc(key)}" data-d="-1" aria-label="${esc(t('less'))}">${ICON.minus}</button><b>${qty}</b><button type="button" ${attr}="${esc(key)}" data-d="1" aria-label="${esc(t('more'))}">${ICON.plus}</button></span>`;

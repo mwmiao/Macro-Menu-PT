@@ -2,14 +2,14 @@
 import { totals } from '../core/nutrition.js';
 import { userData, newId } from '../store.js';
 import { state, t, fmt, fmtInt, fmtDateTime, nameOf, chainOf, padEntries, getItem, customToItem, ALL_ITEMS, norm } from '../state.js';
-import { esc, ICON, visual, sheetHead, stepper, toast } from './parts.js';
+import { esc, ICON, visual, sheetHead, stepper, toast, countLabel } from './parts.js';
 import { addToPad, confirmReplacePad } from './pad.js';
 
 function summary(items) {
   const entries = padEntries(items);
   const tt = totals(entries);
   const n = items.reduce((s, m) => s + m.qty, 0);
-  return `${esc(t('itemCount', { n }))} · ${fmtInt(tt.kcal)} kcal · ${t('P')} ${fmt(tt.p)}g`;
+  return `${esc(countLabel(n))} · ${fmtInt(tt.kcal)} kcal · ${t('P')} ${fmt(tt.p)}g`;
 }
 
 function mealCard(coll, rec) {

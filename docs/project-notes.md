@@ -25,14 +25,14 @@ Static site, plain ES modules, no framework, no bundler.
 - `js/core/*` — pure logic with tests: `nutrition` (tiers, totals), `availability` (breakfast), `share` (meal links), `order` (script/receipt), `merge` (user-data model, merge, validation).
 - `js/store.js` — localStorage persistence (`mm.data` for synced data; `mmpt.*` keys for device-only things).
 - `js/state.js` — UI state, translator, item/chain lookups, formatters.
-- `js/ui/*` — `parts` (shared HTML pieces), `pad` (order pad, receipt, how to order, links), `collections` (saved meals, presets, custom items, editor), `more` (More menu), `report`.
+- `js/ui/*` — `parts` (shared HTML pieces), `pad` (the meal, receipt, how to order, links), `mealbar` (meal total and Order button at the bottom, and the add animation), `collections` (saved meals, presets, custom items, editor), `more` (More menu), `report`.
 - `js/app.js` — main rendering, sheets, events. Clicks dispatch on `data-*` attributes; new features use `data-act="name"` (ACTIONS) and `<form data-form="name">` (FORMS).
 - `js/sync.js` — Google Drive sync. `js/pwa.js` + `sw.js` — install/offline. `js/config.js` — public config.
 
 ## Routing
 
 - `/` is the **All restaurants** home. It must never redirect to a chain.
-- `#<chainId>` (e.g. `/#kfc`) opens one restaurant; the dropdown writes this hash, choosing "All restaurants" removes it. The last chain is not remembered across visits.
+- `#<chainId>` (e.g. `/#kfc`) opens one restaurant; the restaurant buttons write this hash, choosing "All" removes it. The last chain is not remembered across visits.
 - `?meal=<base64url>` opens a shared meal (see below); the parameter is removed from the address after reading.
 
 ## User data and sync model
@@ -66,13 +66,13 @@ Validation errors are shown inline next to the field (the old code used the brow
 
 ## Features (2.0, 2.1)
 
-- Restaurant dropdown; All restaurants view shows each card's chain.
+- Restaurant buttons across the top; the All restaurants view shows each card's chain. The look is described in `DESIGN.md`.
 - Order pad (the "Meal"): quantities, totals vs daily target, save as meal, receipt card, How to order, share link, save as preset. On screens ≥1280 px it's an always-open third column.
 - How to order: script per restaurant, Portuguese by default (it's what you say at the counter) with an English toggle; custom items are left out.
 - Meal links: whole meal in the URL, including custom items it uses; opening one offers Add / Save / Replace (replacing a non-empty pad asks first).
 - Saved meals (snapshots you reload) vs presets (templates you add to the pad). Both editable, renameable, deletable.
 - Custom items: name + kcal/protein/carbs/fat, key `custom:<id>`.
-- Skins: dark (default), light, azulejo, locker, nata — CSS custom properties under `[data-skin]`; applied before first paint by an inline script in `index.html`.
+- Skins: azulejo (default since 2.2.0), dark, light, locker, nata — CSS custom properties under `[data-skin]`; applied before first paint by an inline script in `index.html`.
 - Report a problem: posts to Web3Forms (`js/config.js` `web3formsKey`), delivered to the key owner's inbox (macromealspt@gmail.com). Diagnostics (page, restaurant, product, pad, settings, browser) are optional and previewed; email is optional.
 - PWA: manifest + PNG icons (`icons/`), service worker (network-first for code/data, cache-first for images), install button where the browser offers it, iOS instructions.
 
@@ -89,7 +89,7 @@ The site sits behind Cloudflare, which overrides origin headers for static files
 
 ## First-use tour
 
-`js/ui/tour.js`: 3 steps (restaurant dropdown → a grade badge → the + button) over the real UI, dark overlay with a cut-out, panel placed below or above the target (never over it), progress dots, Skip / Next / Done, Esc to skip, focus kept in the panel. Starts ~0.7 s after the first visit unless a sheet (e.g. a shared meal) is open; completion or skip is stored per device in `mmpt.tour`. Replay from More → Help or More → Settings. The tour text promises features that must keep working: grade badges in the list filter by grade (badges inside sheets open the item instead), and How to order has "Read it aloud" (Web Speech API, pt-PT/en-GB) when the browser supports it.
+`js/ui/tour.js`: 3 steps (restaurant buttons → a grade badge → the + button) over the real UI, dark overlay with a cut-out, panel placed below or above the target (never over it), progress dots, Skip / Next / Done, Esc to skip, focus kept in the panel. Starts ~0.7 s after the first visit unless a sheet (e.g. a shared meal) is open; completion or skip is stored per device in `mmpt.tour`. Replay from More → Help or More → Settings. The tour text promises features that must keep working: grade badges in the list filter by grade (badges inside sheets open the item instead), and How to order has "Read it aloud" (Web Speech API, pt-PT/en-GB) when the browser supports it.
 
 ## McDonald's breakfast
 

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T17:56:27.865Z",
+  "title": "Design System: Macro Meals",
+  "extensions": {
+    "colorMeta": {
+      "board-blue": {
+        "role": "primary",
+        "displayName": "Board Blue"
+      },
+      "disc-yellow": {
+        "role": "secondary",
+        "displayName": "Disc Yellow"
+      },
+      "action-red": {
+        "role": "tertiary",
+        "displayName": "Action Red"
+      },
+      "ink-navy": {
+        "role": "neutral",
+        "displayName": "Ink Navy"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Name, titles and big numbers."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything else."
+      }
+    },
+    "shadows": [
+      {
+        "name": "food",
+        "value": "drop-shadow(0 7px 7px rgba(3, 38, 82, 0.5))",
+        "purpose": "Cut-out food on the board."
+      },
+      {
+        "name": "meal-bar",
+        "value": "0 8px 22px rgba(3, 38, 82, 0.5)",
+        "purpose": "Meal bar."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Add button, sheets and photo hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-phone",
+        "value": "560px"
+      },
+      {
+        "name": "desktop",
+        "value": "960px"
+      },
+      {
+        "name": "three-columns",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acts on the meal.",
+      "html": "<button class=\"ds-primary\">Pedir</button>",
+      "css": ".ds-primary { display: inline-flex; align-items: center; min-height: 46px; padding: 9px 18px; border: 0; border-radius: 12px; background: #d3261d; color: #fff; font: 700 16px/1.2 'Mona Sans', system-ui, sans-serif; transition: background 0.16s, transform 0.12s; } .ds-primary:hover { background: #bb2522; } .ds-primary:active { transform: scale(0.97); } .ds-primary:focus-visible { outline: 3px solid #0857ab; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Other actions in a sheet.",
+      "html": "<button class=\"ds-secondary\">Talão</button>",
+      "css": ".ds-secondary { display: inline-flex; align-items: center; min-height: 46px; padding: 9px 18px; border: 0; border-radius: 12px; background: #d9e7f6; color: #0b1f4b; font: 700 16px/1.2 'Mona Sans', system-ui, sans-serif; transition: background 0.16s, transform 0.12s; } .ds-secondary:hover { background: #c0cfe2; } .ds-secondary:active { transform: scale(0.97); } .ds-secondary:focus-visible { outline: 3px solid #0857ab; outline-offset: 2px; }"
+    },
+    {
+      "name": "Restaurant Pill",
+      "kind": "nav",
+      "refersTo": "restaurant-pill",
+      "description": "Picks a restaurant.",
+      "html": "<button class=\"ds-pill on\">Tudo</button> <button class=\"ds-pill\">KFC</button>",
+      "css": ".ds-pill { height: 44px; padding: 0 17px; border: 0; border-radius: 22px; background: #07529f; color: #fff; font: 700 16px 'Mona Sans', system-ui, sans-serif; } .ds-pill:hover { background: #3975b2; } .ds-pill.on { background: #fff; color: #0b1f4b; } .ds-pill:focus-visible { outline: 3px solid #ffd91a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Calorie Disc",
+      "kind": "custom",
+      "refersTo": "calorie-disc",
+      "description": "Calories on every item.",
+      "html": "<span class=\"ds-disc\"><b>476</b><small>kcal</small></span>",
+      "css": ".ds-disc { display: inline-grid; place-content: center; justify-items: center; width: 66px; height: 66px; border-radius: 50%; background: #ffd91a; color: #0b1f4b; } .ds-disc b { font: 25px/0.95 'Bagel Fat One', sans-serif; } .ds-disc small { font: 800 12px/1 'Mona Sans', system-ui, sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The snack-bar ice-cream board",
+    "overview": "Point at the picture, read the number. Food sits straight on a coloured board, calories are printed on discs, and the meal is a white slip at your thumb.",
+    "keyCharacteristics": [
+      "Food without card boxes",
+      "Calories on discs",
+      "Five skins from one set of tokens"
+    ],
+    "rules": [
+      {
+        "name": "Disc rule",
+        "body": "Disc yellow is for calories and the best value in a comparison.",
+        "section": "colors"
+      },
+      {
+        "name": "Action rule",
+        "body": "Red is only for acting on the meal.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do add skins by overriding tokens.",
+      "Do keep touch targets at 44px."
+    ],
+    "donts": [
+      "Don't put food in white cards.",
+      "Don't use emoji as icons."
+    ]
+  }
+}

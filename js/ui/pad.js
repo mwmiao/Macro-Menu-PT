@@ -6,7 +6,7 @@ import { orderScript, orderNumber, barcodeWidths, macroSplit } from '../core/ord
 import { shareUrl } from '../core/share.js';
 import { userData, newId } from '../store.js';
 import { state, t, fmt, fmtInt, fmtDateTime, nameOf, chainOf, padEntries, target, getItem } from '../state.js';
-import { esc, ICON, visual, macroBar, tierStamp, sheetHead, stepper, toast, copyText } from './parts.js';
+import { esc, ICON, visual, macroBar, tierStamp, sheetHead, stepper, toast, copyText, countLabel, macroChips } from './parts.js';
 
 export function addToPad(key, qty = 1) {
   const items = userData.pad().map((m) => ({ ...m }));
@@ -42,6 +42,7 @@ export function totalsBlock(tt) {
   return `<div class="meal-total">
     <div class="mt-row"><b>${esc(t('totalCalories'))}</b><b>${fmtInt(tt.kcal)} kcal</b></div>
     ${macroBar(tt)}
+    ${macroChips(tt)}
     <div class="mt-grid">
       <span>${esc(t('protein'))}<b>${fmt(tt.p)} g</b></span><span>${esc(t('carbs'))}<b>${fmt(tt.c)} g</b></span><span>${esc(t('fat'))}<b>${fmt(tt.f)} g</b></span>
       <span>${esc(t('sugars'))}<b>${fmt(tt.sug)} g</b></span><span>${esc(t('saturates'))}<b>${fmt(tt.sat)} g</b></span><span>${esc(t('salt'))}<b>${fmt(tt.salt)} g</b></span>
@@ -53,7 +54,6 @@ export function totalsBlock(tt) {
 export function padBody() {
   const entries = padEntries();
   const tt = totals(entries);
-  const n = count(userData.pad());
   if (!entries.length) {
     return `${targetBox(tt)}
       <div class="pad-empty"><span>${ICON.receipt}</span><p>${esc(t('mealEmpty'))}</p>
@@ -64,7 +64,7 @@ export function padBody() {
     <ul class="meal-list">
       ${entries.map(({ it, qty }) => `<li class="${isAvailable(it, state.now) ? '' : 'off'}">
         <span class="pad-thumb">${visual(it, 'row-emoji')}</span>
-        <span class="ml-name"><b>${esc(nameOf(it))}</b><small>${esc(chainOf(it).name)} · ${fmtInt(it.kcal)} kcal · ${t('P')} ${fmt(it.p)}g</small>
+        <span class="ml-name"><b>${esc(nameOf(it))}</b><small>${esc(chainOf(it).name)} · ${fmtInt(it.kcal)} kcal · ${t('P')}&nbsp;${fmt(it.p)}g</small>
           ${isAvailable(it, state.now) ? '' : `<small class="warn">${esc(t('breakfastOnlyNow'))}</small>`}</span>
         ${stepper('data-qty', it.key, qty)}
         <button type="button" class="icon-round sm" data-act="padRemove" data-arg="${esc(it.key)}" aria-label="${esc(t('removeFromMeal'))}">${ICON.close}</button>
@@ -76,20 +76,20 @@ export function padBody() {
       <button type="submit" class="btn ghost">${esc(t('save'))}</button>
     </form>
     <div class="pad-actions">
-      <button type="button" class="btn primary wide pad-receipt" data-open="receipt">${ICON.receipt}<span>${esc(t('receiptCard'))}</span>${ICON.chev}</button>
+      <button type="button" class="btn primary wide" data-open="howto">${ICON.chat}<span>${esc(t('howToOrder'))}</span></button>
       <div class="pad-row">
-        <button type="button" class="btn ghost" data-open="howto">${ICON.chat}<span>${esc(t('howToOrder'))}</span></button>
+        <button type="button" class="btn ghost" data-open="receipt">${ICON.receipt}<span>${esc(t('receiptCard'))}</span></button>
         <button type="button" class="btn ghost square" data-open="share" aria-label="${esc(t('shareMeal'))}" title="${esc(t('shareMeal'))}">${ICON.link}</button>
         <button type="button" class="btn ghost square" data-act="padToPreset" aria-label="${esc(t('saveAsPreset'))}" title="${esc(t('saveAsPreset'))}">${ICON.layers}</button>
         <button type="button" class="btn ghost square" data-act="padClear" aria-label="${esc(t('clearMeal'))}" title="${esc(t('clearMeal'))}">${ICON.trash}</button>
       </div>
     </div>
-    <p class="pad-meta">${esc(t('itemCount', { n }))}</p>`;
+`;
 }
 
 export function padPanel() {
   const n = padCount();
-  return `<div class="pad-head"><span class="kicker">${esc(t('orderPad'))}</span><h2>${esc(t('yourMeal'))}${n ? ` <em>${n}</em>` : ''}</h2></div>
+  return `<div class="pad-head"><h2>${esc(t('yourMeal'))}</h2>${n ? `<span>${esc(countLabel(n))}</span>` : ''}</div>
     <div class="pad-scroll">${padBody()}</div>`;
 }
 
@@ -108,7 +108,7 @@ function receipt() {
     <span class="rc-pill">${esc(chains.length === 1 ? t('receiptOf', { chain: chains[0] }) : t('receiptTitle'))}</span>
     <p class="rc-meta">${esc(t('orderNo', { n: no }))} · ${esc(fmtDateTime(Date.now()))}</p>
     <div class="rc-sep"></div>
-    <p class="rc-label">${esc(t('itemCount', { n: count(items) }))}</p>
+    <p class="rc-label">${esc(countLabel(count(items)))}</p>
     <ul class="rc-items">${entries.map(({ it, qty }) => `<li>
       <span class="rc-thumb">${visual(it, 'row-emoji')}</span>
       <span class="rc-line"><span><em>${qty}×</em> ${esc(nameOf(it))}</span><i></i><b>${fmtInt(it.kcal * qty)} kcal</b></span>
@@ -147,7 +147,7 @@ function scriptGroups(lang) {
 
 export const padSheets = {
   meal() {
-    return `${sheetHead(t('yourMeal'), '', t('orderPad'))}<div class="sheet-body pad-body">${padBody()}</div>`;
+    return `${sheetHead(t('yourMeal'))}<div class="sheet-body pad-body">${padBody()}</div>`;
   },
 
   receipt() {
@@ -161,7 +161,7 @@ export const padSheets = {
     const lang = state.howtoLang || 'pt';
     const groups = scriptGroups(lang);
     const hasCustom = padEntries().some((e) => e.it.custom);
-    return `${sheetHead(t('howToOrder'), '', t('orderPad'))}
+    return `${sheetHead(t('howToOrder'))}
       <div class="sheet-body">
         <div class="seg-toggle" role="group" aria-label="${esc(t('language'))}">
           <button type="button" class="${lang === 'pt' ? 'on' : ''}" data-act="howtoLang" data-arg="pt">Português</button>
@@ -199,7 +199,7 @@ export const padSheets = {
     const lookup = (key) => getItem(key) || incomingCustom(key);
     const entries = meal.items.map((m) => ({ it: lookup(m.key), qty: m.qty })).filter((e) => e.it);
     const tt = totals(entries);
-    return `${sheetHead(meal.name || t('sharedMeal'), t('sharedSub'), t('sharedMeal'))}
+    return `${sheetHead(meal.name || t('sharedMeal'), t('sharedSub'))}
       <div class="sheet-body">
         <ul class="meal-list">${entries.map(({ it, qty }) => `<li><span class="pad-thumb">${visual(it, 'row-emoji')}</span>
           <span class="ml-name"><b>${qty}× ${esc(nameOf(it))}</b><small>${esc(chainOf(it).name)} · ${fmtInt(it.kcal * qty)} kcal</small></span></li>`).join('')}</ul>
