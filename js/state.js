@@ -4,7 +4,7 @@ import { makeT } from './i18n.js';
 import { userData, local } from './store.js';
 
 export const SORTS = ['kcal', 'protein', 'density', 'fat', 'carbs', 'sugar', 'salt', 'az'];
-export const SKINS = ['dark', 'light', 'azulejo', 'locker', 'nata'];
+export const SKINS = ['azulejo', 'dark', 'light', 'locker', 'nata'];
 
 function initialLang() {
   const fromUrl = new URLSearchParams(location.search).get('lang');
@@ -22,13 +22,13 @@ export const state = {
   q: '',
   sort: pick(userData.pref('sort'), SORTS, 'density'),
   view: pick(userData.pref('view'), ['grid', 'list'], 'grid'),
-  skin: pick(userData.pref('skin'), SKINS, 'dark'),
+  skin: pick(userData.pref('skin'), SKINS, 'azulejo'),
   tiers: new Set(),
   compare: local.get('compare', []).filter((k) => ITEMS.has(k)),
   sheet: null,
   sheetArg: null,
   moreTab: 'quick',
-  ddOpen: false,
+  searchOpen: false,
   now: new Date(),
 };
 export { hashChain };

@@ -7,7 +7,7 @@ import { userData, local } from '../store.js';
 import {
   state, t, target, getItem, chainOf, nameOf, catName, fmt, fmtInt, fmtDate, padEntries, ALL_ITEMS, isAll,
 } from '../state.js';
-import { esc, ICON, visual, macroBar, tierStamp, badges, row, sheetHead } from './parts.js';
+import { esc, ICON, visual, macroBar, tierStamp, badges, row, sheetHead, disc, macroChips } from './parts.js';
 
 export const browseSheets = {
   item(key) {
@@ -39,18 +39,16 @@ export const browseSheets = {
     ];
     if (it.portion) rows.push([t('portion'), it.portion]);
     const off = !isAvailable(it, state.now);
-    return `<div class="detail" style="--cc:${c.color}">
+    return `<div class="detail">
       <div class="detail-media">
         <button type="button" class="icon-round" data-close aria-label="${esc(t('close'))}">${ICON.close}</button>
-        ${visual(it, 'emoji-xl')}
-        <div class="detail-title"><h2>${esc(nameOf(it))}</h2><p>${esc(c.name)} · ${esc(catName(it.cat))}</p></div>
+        <div class="detail-photo">${visual(it, 'big')}${disc(it.kcal)}</div>
+        <div class="detail-title"><h2>${esc(nameOf(it))}</h2><p>${esc(c.name)} · ${esc(catName(it.cat))} ${tierStamp(it)}</p></div>
       </div>
       <div class="detail-body">
         ${it.breakfastOnly ? `<p class="notice ${off ? '' : 'on'}">${ICON.clock}<span>${esc(t('breakfastNote', { start: BREAKFAST.start, end: BREAKFAST.end }))} <b>${esc(off ? t('breakfastLater') : t('breakfastNow'))}</b></span></p>` : ''}
         <div class="big-stats">
-          <div><b>${fmtInt(it.kcal)}</b><span>kcal</span></div>
-          <div><b>${fmt(it.p)}g</b><span>${esc(t('protein'))}</span></div>
-          <div>${tr ? `<span class="stamp stamp-${tr} stamp-lg">${tr}</span><span>${esc(t('tier_' + tr))}</span>` : '<b>–</b><span>&nbsp;</span>'}</div>
+          ${[['p', 'protein'], ['f', 'fat'], ['c', 'carbs']].map(([k, label]) => `<div><b>${fmt(it[k])} g</b><span><i class="dot m${k}"></i>${esc(t(label))}</span></div>`).join('')}
         </div>
         ${macroBar(it)}
         <p class="blurb">${esc(tr ? t('detailBlurb', { cat: catName(it.cat).toLowerCase(), chain: c.name, tier: tr, label: t('tier_' + tr).toLowerCase(), d: fmt(d) }) : t('detailNoTier'))}</p>
@@ -60,6 +58,7 @@ export const browseSheets = {
         ${it.custom ? `<p class="src">${esc(t('customSource'))}</p>` : `<p class="src">${esc(t('figuresFrom', { src: c.sourceName[state.lang], date: fmtDate(c.checked) }))} <a href="${c.sourceUrl}" target="_blank" rel="noopener">${esc(t('viewSource'))}</a></p>
         <p class="src"><button type="button" class="link" data-open="report" data-arg="${esc(key)}">${esc(t('reportItem'))}</button></p>`}
       </div>
+      ${state.compare.length ? `<p class="cmp-open"><button type="button" class="link" data-open="compare">${esc(t('seeCompare', { n: state.compare.length }))}</button></p>` : ''}
       <div class="sheet-foot">
         ${it.custom ? '' : `<button type="button" class="btn ghost ${fav ? 'on' : ''}" data-fav="${key}">${ICON.heart}<span>${esc(fav ? t('unfavourite') : t('favourite'))}</span></button>
         <button type="button" class="btn ghost ${inCmp ? 'on' : ''}" data-compare="${key}">${ICON.scale}<span>${esc(inCmp ? t('inCompare') : t('addToCompare'))}</span></button>`}
@@ -156,7 +155,7 @@ export const browseSheets = {
     return `${sheetHead(t('compareTitle'), t('compareSub'))}
       <div class="sheet-body">
         <div class="cmp" style="--n:${list.length}">
-          <div class="cmp-row cmp-head"><span></span>${list.map((it) => `<span class="cmp-item" style="--cc:${chainOf(it).color}"><button type="button" class="x" data-compare="${it.key}" aria-label="${esc(t('removeFromMeal'))}">${ICON.close}</button>${tierStamp(it, 'stamp-sm')}<b>${esc(nameOf(it))}</b><small>${esc(chainOf(it).name)}</small></span>`).join('')}</div>
+          <div class="cmp-row cmp-head"><span></span>${list.map((it) => `<span class="cmp-item"><button type="button" class="x" data-compare="${it.key}" aria-label="${esc(t('removeFromMeal'))}">${ICON.close}</button>${tierStamp(it)}<b>${esc(nameOf(it))}</b><small>${esc(chainOf(it).name)}</small></span>`).join('')}</div>
           ${metrics.map(([k, label, dir, unit]) => {
             const vals = list.map((it) => val(it, k));
             const best = dir === 'min' ? Math.min(...vals) : Math.max(...vals);
@@ -191,7 +190,7 @@ export const browseSheets = {
         ${res ? (res.combo ? `
           <div class="match">
             <div class="rows">${res.combo.map((it) => row(it)).join('')}</div>
-            <div class="mt-row"><b>${esc(t('total'))}</b><b>${fmtInt(res.tot.kcal)} kcal · ${t('P')} ${fmt(res.tot.p)}g · ${t('F')} ${fmt(res.tot.f)}g · ${t('C')} ${fmt(res.tot.c)}g</b></div>
+            <div class="mt-row"><b>${esc(t('total'))}</b><b>${fmtInt(res.tot.kcal)} kcal</b>${macroChips(res.tot)}</div>
             <button type="button" class="btn primary wide" data-act="addCombo">${ICON.plus}<span>${esc(t('addAllToMeal'))}</span></button>
           </div>` : `<p class="empty-note">${esc(t('noCombo'))}</p>`) : ''}
       </form>`;

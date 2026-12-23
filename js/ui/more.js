@@ -78,6 +78,8 @@ const sections = {
     return `<div class="stack">
       <div class="card-box"><h3>${esc(t('language'))}</h3>
         <div class="seg-toggle"><button type="button" data-lang="pt" class="${state.lang === 'pt' ? 'on' : ''}">Português</button><button type="button" data-lang="en" class="${state.lang === 'en' ? 'on' : ''}">English</button></div></div>
+      <div class="card-box"><h3>${esc(t('menuView'))}</h3>
+        <div class="seg-toggle">${['grid', 'list'].map((v) => `<button type="button" data-act="view" data-arg="${v}" class="${state.view === v ? 'on' : ''}" aria-pressed="${state.view === v}">${esc(t(v + 'View'))}</button>`).join('')}</div></div>
       <div class="card-box"><h3>${esc(t('skin'))}</h3>${skinPicker()}</div>
       ${tile('data-open="target"', ICON.target, t('dailyTarget'), tg ? `${fmtInt(tg.kcal)} kcal · ${fmtInt(tg.protein)} g ${t('protein').toLowerCase()}` : t('targetHint'))}
     </div>`;
@@ -86,6 +88,7 @@ const sections = {
   skins: () => skinPicker(),
   mine() {
     return `<div class="stack">
+      ${tile('data-open="meal"', ICON.bag, t('yourMeal'), t('mealTileSub'))}
       ${tile('data-open="saved"', ICON.save, t('savedMeals'), t('nSaved', { n: userData.list('saved').length }))}
       ${tile('data-open="presets"', ICON.layers, t('presets'), t('nSaved', { n: userData.list('presets').length }))}
       ${tile('data-open="custom"', ICON.star, t('customItems'), t('nSaved', { n: userData.list('custom').length }))}
@@ -93,8 +96,11 @@ const sections = {
     </div>`;
   },
   tools() {
-    return `<div class="stack">${[['rank', '🏆'], ['low', '🥗'], ['tdee', '🧮'], ['kj', '🔁']]
-      .map(([k, e]) => tile(`data-open="${k}"`, `<span class="emo">${e}</span>`, t('tool_' + k), t('tool_' + k + '_sub'))).join('')}</div>`;
+    return `<div class="stack">
+      ${tile('data-open="matcher"', ICON.target, t('matcherTitle'), t('matcherSub'))}
+      ${tile('data-open="compare"', ICON.scale, t('compareTitle'), t('compareSub'))}
+      ${[['rank', ICON.trophy], ['low', ICON.leaf], ['tdee', ICON.calc], ['kj', ICON.swap]]
+      .map(([k, ic]) => tile(`data-open="${k}"`, ic, t('tool_' + k), t('tool_' + k + '_sub'))).join('')}</div>`;
   },
   settings() {
     return `<div class="stack">${installCard()}
@@ -106,7 +112,7 @@ const sections = {
     return `<div class="stack">
       ${tile('data-act="tour"', ICON.help, t('tourReplay'), t('tourReplaySub'))}
       ${tile('data-open="report"', ICON.flag, t('reportTitle'), t('reportSub'))}
-      ${tile('data-open="about"', '<span class="emo">📄</span>', t('tool_about'), t('tool_about_sub'))}
+      ${tile('data-open="about"', ICON.doc, t('tool_about'), t('tool_about_sub'))}
     </div>`;
   },
 };
@@ -114,7 +120,7 @@ const sections = {
 export function moreSheet() {
   const tab = state.moreTab;
   const items = CHAINS.reduce((s, c) => s + c.items.length, 0);
-  return `${sheetHead(t('moreTitle'), '', t('moreKicker'))}
+  return `${sheetHead(t('moreTitle'))}
     <div class="sheet-body more">
       <nav class="more-nav" aria-label="${esc(t('moreTitle'))}">${TABS.map(([k, ic]) => `<button type="button" class="${tab === k ? 'on' : ''}" data-act="moreTab" data-arg="${k}" aria-current="${tab === k}">${ic}<span>${esc(t('more_' + k))}</span></button>`).join('')}</nav>
       <div class="more-main">${sections[tab]()}

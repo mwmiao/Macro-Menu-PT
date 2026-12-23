@@ -18,7 +18,7 @@ const visible = (el) => {
 const firstVisible = (sel) => [...document.querySelectorAll(sel)].find(visible) || null;
 
 const STEPS = [
-  { target: () => firstVisible('.dd-btn'), title: 'tour1Title', body: () => t('tour1Body', { n: CHAINS.length }) },
+  { target: () => firstVisible('#chains'), title: 'tour1Title', body: () => t('tour1Body', { n: CHAINS.length }) },
   { target: () => firstVisible('#main .card .stamp, #main .row .stamp'), title: 'tour2Title', body: () => t('tour2Body') },
   { target: () => firstVisible('#main .card .add, #main .row .add'), title: 'tour3Title', body: () => t('tour3Body') },
 ];
@@ -70,11 +70,10 @@ function show(i) {
   if (el) el.scrollIntoView({ block: i === 0 ? 'nearest' : 'center', inline: 'nearest' });
   const panel = active.root.querySelector('.tour-panel');
   panel.innerHTML = `
-    <p class="tour-step">${esc(t('tourStep', { i: i + 1, n: STEPS.length }))}</p>
     <h2 id="tourTitle">${esc(t(step.title))}</h2>
     <p class="tour-body">${esc(step.body())}</p>
     <div class="tour-foot">
-      <span class="tour-dots" aria-hidden="true">${STEPS.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</span>
+      <span class="tour-step">${esc(t('tourStep', { i: i + 1, n: STEPS.length }))}</span>
       ${last ? '' : `<button type="button" class="btn ghost" data-tour="skip">${esc(t('tourSkip'))}</button>`}
       <button type="button" class="btn primary" data-tour="${last ? 'done' : 'next'}">${esc(last ? t('tourDone') : t('tourNext'))}</button>
     </div>`;

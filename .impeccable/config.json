@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "mona sans",
+        "createdAt": "2026-12-23T17:57:40.297Z",
+        "reason": "Agent decision: Mona Sans is item 8 on the list of resources the user asked to use for this redesign"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-23T17:57:40.386Z",
+        "reason": "Agent decision: false positive; --shade shadows are darker than the board and have a downward offset, so they are depth, not a glow"
+      }
+    ]
+  }
+}
